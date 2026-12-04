@@ -198,7 +198,7 @@ downloading stay inside the workspace and the outputs folder.
 - **Third-party network tools** — off by default; each call asks permission.
 - **Folder access** — extra roots for the workspace browser.
 - **Environment variables** — only `*_API_KEY`, `*_BASE_URL` and `STUDIO_*`.
-- **Interface language** — Russian or English; the interface re-renders immediately.
+- **Interface language** — Russian or English; the interface re-renders immediately, including Settings, diagnostics, backup, run limits, history and the login pages. User data (project names, prompts, your own role names) stays as entered.
 
 ## Export, import and backup
 

@@ -10,6 +10,72 @@
   "use strict";
 
   const EN = {
+    "Запуски": "Runs",
+    "Пока нет запусков": "No runs yet",
+    "История появится после первого запуска команды.": "History appears after the first run of a team.",
+    "Загрузить файл для агентов": "Upload a file for agents",
+    "Инструмент «Прочитать файл» ищет файлы в рабочей области проекта.": "The “Read file” tool looks for files in the project workspace.",
+    "Выбрать файл": "Choose file",
+    "Аккаунт": "Account",
+    "Вход в интерфейс защищён паролем": "The interface is protected by a password",
+    "Выйти": "Sign out",
+    "Выйти везде": "Sign out everywhere",
+    "Сменить": "Change",
+    "Текущий пароль": "Current password",
+    "Новый пароль (от 8 символов)": "New password (at least 8 characters)",
+    "Время жизни сессии": "Session lifetime",
+    "сколько действует вход без повторного пароля": "how long a sign-in lasts without the password",
+    "1 час": "1 hour",
+    "8 часов": "8 hours",
+    "12 часов": "12 hours",
+    "1 день": "1 day",
+    "3 дн.": "3 days",
+    "7 дн.": "7 days",
+    "Применяется к новым входам. Смена времени не завершает текущую сессию.": "Applies to new sign-ins. Changing it does not end the current session.",
+    "Русский": "Russian",
+    "Резервная копия": "Backup",
+    "Архив с проектами, ролями, шаблонами, настройками и аккаунтами. Логи и сессии не входят. Ключи API остаются зашифрованными и привязаны к этой машине.": "Archive with projects, roles, templates, settings and accounts. Logs and sessions are not included. API keys stay encrypted and bound to this machine.",
+    "Скачать .zip": "Download .zip",
+    "с историей запусков": "with run history",
+    "Хранить запуски": "Keep runs",
+    "30 дней": "30 days",
+    "90 дней": "90 days",
+    "180 дней": "180 days",
+    "1 год": "1 year",
+    "Хранить всегда": "Keep forever",
+    "Старые запуски удаляются при следующем старте приложения. Всего хранится не больше 5000 записей.": "Old runs are deleted at the next app start. At most 5000 records are kept.",
+    "Диагностика": "Diagnostics",
+    "Журнал приложения:": "Application log:",
+    "Внутренние ошибки содержат": "Internal errors contain",
+    ". Внутренние ошибки содержат": ". Internal errors contain",
+    "— код можно скопировать из уведомления или из журнала.": "— the code can be copied from the notification or the log.",
+    "Последние ошибки": "Recent errors",
+    "Последние записи": "Recent records",
+    "Последние записи журнала": "Recent log records",
+    "Лимит времени запуска": "Run time limit",
+    "2 часа": "2 hours",
+    "3 часа": "3 hours",
+    "Без ограничения": "No limit",
+    "По достижении лимита запуск останавливается, в событиях появляется предупреждение.": "When the limit is reached the run is stopped and a warning appears in the events.",
+    "Лимит итераций агента": "Agent iteration limit",
+    "Даже если у агента задано больше, при запуске будет использовано это значение (1–100).": "Even if an agent has a larger value, this one is used at run time (1–100).",
+    "Импорт проекта": "Import project",
+    "Экспорт": "Export",
+    "— только в консоли": "— console only",
+    "Переменные, которые подставляются в текст задач через": "Variables substituted into task text via",
+    "{имя}": "{name}",
+    "Перед каждым изменением файла спрашивать подтверждение. Время ожидания входит в «Макс. время» задачи": "Ask for confirmation before every file change. Waiting time counts toward the task's max time",
+    "CrewAI запрашивает подтверждение только в консоли — в графическом интерфейсе недоступно": "CrewAI asks for confirmation only in the console — not available in the GUI",
+    "Все статусы": "All statuses",
+    "Завершён": "Completed",
+    "Остановлен": "Stopped",
+    "Записей нет": "No records",
+    "Нужны права на запись в папку": "Write permission for the folder is required",
+    "Загружаю проекты…": "Loading projects…",
+    "Проект импортирован": "Project imported",
+    "Пароль изменён": "Password changed",
+    "Запуск ждёт подтверждения доступа — вернитесь к запросу": "The run is waiting for approval — return to the request",
+    "Запуск завершился, не дождавшись подтверждения доступа — увеличьте «Макс. время» задачи": "The run finished without waiting for approval — increase the task's max time",
     "(файл пуст)": "(file is empty)",
     "0 — без ограничения. Агент будет остановлен по времени.": "0 — no limit. The agent will be stopped by time.",
     "CrewAI не установлен": "CrewAI is not installed",
@@ -456,11 +522,12 @@
       return finish(base + " ↓");
     }
 
+    // exact phrases win over generic patterns like "(.+) агентов"
+    if (EN[collapsed]) return finish(EN[collapsed]);
+    if (EN_WORDS[collapsed]) return finish(EN_WORDS[collapsed]);
     for (const [re, replacement] of PATTERNS) {
       if (re.test(collapsed)) return finish(collapsed.replace(re, replacement));
     }
-    if (EN[collapsed]) return finish(EN[collapsed]);
-    if (EN_WORDS[collapsed]) return finish(EN_WORDS[collapsed]);
     if (collapsed.length <= 70 && /\d/.test(collapsed)) {
       let changed = collapsed;
       for (const [ru, en] of Object.entries(EN_WORDS)) {
