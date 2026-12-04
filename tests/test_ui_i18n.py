@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+import re
 import sys
 import threading
 import time
@@ -58,6 +59,18 @@ def main() -> int:
             check("sidebar switched to English", "projects" in english and "settings" in english, english[:160])
             check("settings headings switched", "default models" in english and "api keys" in english, english[:200])
             check("stored language is English", page.evaluate("window.__studio.settings.ui_language") == "en")
+            settings_text = page.inner_text("#view")
+            check("settings have no Russian labels", not re.search(r"[А-Яа-яЁё]", settings_text),
+                  settings_text[:200])
+            check("account and session labels translated",
+                  "Account" in settings_text and "Session lifetime" in settings_text, settings_text[:200])
+            check("backup and limits translated",
+                  "Backup" in settings_text and "Run time limit" in settings_text, settings_text[:200])
+            check("diagnostics translated", "Diagnostics" in settings_text, settings_text[:200])
+            check("sidebar import is translated", "import project" in english, english[:200])
+            check("password placeholders translated",
+                  page.get_attribute("#password-current", "placeholder") == "Current password",
+                  str(page.get_attribute("#password-current", "placeholder")))
 
             page.reload(wait_until="domcontentloaded")
             page.wait_for_timeout(1200)

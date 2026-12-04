@@ -260,11 +260,19 @@ function openRolePicker(index) {
   });
 }
 
+function roleInitials(name) {
+  let text = String(name || "?");
+  if (typeof StudioI18n !== "undefined" && StudioI18n.lang === "en") {
+    text = StudioI18n.translateText(text);
+  }
+  return text.trim().slice(0, 2).toUpperCase() || "?";
+}
+
 function roleCard(role) {
   return `
     <div class="role-card">
       <div class="row" style="gap:8px">
-        <div class="role-avatar">${esc((role.name || "?").trim().slice(0, 2).toUpperCase())}</div>
+        <div class="role-avatar">${esc(roleInitials(role.name))}</div>
         <div class="grow">
           <h3>${esc(role.name)}</h3>
           <p class="role-goal">${esc(role.goal || "Цель не задана")}</p>
